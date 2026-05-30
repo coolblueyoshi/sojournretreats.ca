@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sojourn Retreats — Elevated Glamping in British Columbia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #2BAAEB;
+      --sky-deep: #1a8fcc;
+      --sky-pale: #e8f6fd;
+      --white: #ffffff;
+      --off-white: #f7f5f2;
+      --stone: #c8c0b4;
+      --charcoal: #2a2825;
+      --muted: #6b6560;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--off-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 56px;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(43,170,235,0.15);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 36px; }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; letter-spacing: 0.06em;
+      color: var(--white);
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-logo-text { color: var(--charcoal); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--sky) !important; }
+    .nav-cta {
+      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 9px 22px; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    nav.scrolled .nav-cta { color: var(--sky); border-color: var(--sky); }
+    .nav-cta:hover { background: var(--sky); color: var(--white) !important; border-color: var(--sky); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 700px;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #0d6fa8 0%, #2BAAEB 38%, #1a8fcc 65%, #0a4a72 100%);
+    }
+    /* Subtle noise texture overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+    /* Gentle mountain silhouette at bottom */
+    .hero-mountains {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
+      background: linear-gradient(180deg, transparent 0%, rgba(10,50,80,0.35) 100%);
+      clip-path: polygon(0 60%, 12% 30%, 22% 50%, 35% 10%, 50% 40%, 62% 5%, 75% 35%, 88% 18%, 100% 45%, 100% 100%, 0 100%);
+    }
+    .hero-mountains-2 {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 30%;
+      background: rgba(8,42,65,0.4);
+      clip-path: polygon(0 70%, 15% 40%, 28% 65%, 42% 25%, 58% 55%, 70% 30%, 83% 52%, 95% 35%, 100% 55%, 100% 100%, 0 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 24px;
+      animation: fadeUp 1.2s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white); margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; }
+    .hero-sub {
+      font-size: 0.9rem; font-weight: 300; letter-spacing: 0.08em; line-height: 1.8;
+      color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 44px;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; padding: 14px 36px;
+      background: var(--white); color: var(--sky-deep);
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--sky-deep); color: var(--white); }
+    .btn-ghost {
+      display: inline-block; padding: 14px 36px;
+      border: 1px solid rgba(255,255,255,0.5); color: var(--white);
+      font-size: 0.75rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      background: var(--sky);
+      padding: 20px 56px;
+      display: flex; align-items: center; justify-content: center; gap: 64px;
+      flex-wrap: wrap;
+    }
+    .intro-stat { text-align: center; color: var(--white); }
+    .intro-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 300; line-height: 1;
+    }
+    .intro-stat-label {
+      font-size: 0.68rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+      opacity: 0.8; margin-top: 4px;
+    }
+    .intro-div { width: 1px; height: 40px; background: rgba(255,255,255,0.3); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 56px; }
+    .section-eyebrow {
+      font-size: 0.68rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--sky); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.2;
+      color: var(--charcoal); margin-bottom: 24px;
+    }
+    .section-title em { font-style: italic; color: var(--sky); }
+    .section-body {
+      font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+      color: var(--muted); max-width: 560px;
+    }
+
+    /* ── CONCEPT ── */
+    .concept {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .concept-visual {
+      position: relative; aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--sky) 0%, #0a6fa8 100%);
+      border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .concept-visual img { width: 55%; opacity: 0.9; }
+    .concept-visual::before {
+      content: 'BRITISH COLUMBIA';
+      position: absolute; bottom: 28px; left: 28px;
+      font-size: 0.6rem; font-weight: 300; letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.55);
+    }
+    .concept-features { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .feat {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .feat:last-child { border-bottom: none; }
+    .feat-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--sky-pale); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sky); font-size: 0.9rem;
+    }
+    .feat-title { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .feat-desc { font-size: 0.8rem; font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+    /* ── LOCATIONS ── */
+    .locations-section { background: var(--charcoal); color: var(--white); }
+    .locations-section .section-title { color: var(--white); }
+    .locations-section .section-body { color: rgba(255,255,255,0.55); }
+    .locations-header { max-width: 1200px; margin: 0 auto 64px; }
+    .locations-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .loc-card {
+      position: relative; aspect-ratio: 3/4;
+      overflow: hidden; cursor: pointer;
+    }
+    .loc-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.6s ease;
+    }
+    .loc-card:hover .loc-bg { transform: scale(1.04); }
+    .loc-card:nth-child(1) .loc-bg { background: linear-gradient(160deg, #1a6fa8 0%, #0d4a70 100%); }
+    .loc-card:nth-child(2) .loc-bg { background: linear-gradient(160deg, #2BAAEB 0%, #1a6fa8 100%); }
+    .loc-card:nth-child(3) .loc-bg { background: linear-gradient(160deg, #0d4a70 0%, #083050 100%); }
+    .loc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 55%);
+    }
+    .loc-content {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 28px;
+    }
+    .loc-tag {
+      display: inline-block; padding: 4px 12px; margin-bottom: 12px;
+      background: var(--sky); color: var(--white);
+      font-size: 0.6rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+      border-radius: 1px;
+    }
+    .loc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 300; color: var(--white); line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .loc-sub { font-size: 0.75rem; font-weight: 300; color: rgba(255,255,255,0.65); letter-spacing: 0.1em; }
+    .loc-rvs {
+      position: absolute; top: 24px; right: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; color: rgba(255,255,255,0.2);
+      line-height: 1;
+    }
+    .loc-icon {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center; opacity: 0.12;
+    }
+    .loc-icon img { width: 50%; }
+
+    /* ── EXPERIENCE ── */
+    .experience { max-width: 1200px; margin: 0 auto; }
+    .exp-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 64px; }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .exp-card {
+      padding: 40px 32px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 4px;
+      background: var(--white);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--sky);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .exp-card:hover { box-shadow: 0 12px 40px rgba(43,170,235,0.12); transform: translateY(-4px); }
+    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-icon { font-size: 1.6rem; margin-bottom: 20px; }
+    .exp-title { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .exp-desc { font-size: 0.8rem; font-weight: 300; color: var(--muted); line-height: 1.8; }
+
+    /* ── PACKAGES ── */
+    .packages-section {
+      background: linear-gradient(160deg, #0d6fa8 0%, #2BAAEB 60%, #1a8fcc 100%);
+      color: var(--white);
+    }
+    .packages-section .section-eyebrow { color: rgba(255,255,255,0.65); }
+    .packages-section .section-title { color: var(--white); }
+    .packages-header { max-width: 1200px; margin: 0 auto 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+    .packages-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pkg-card {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px; padding: 40px 32px;
+      transition: all 0.3s;
+    }
+    .pkg-card.featured {
+      background: var(--white);
+      color: var(--charcoal);
+    }
+    .pkg-card:not(.featured):hover { background: rgba(255,255,255,0.18); }
+    .pkg-tag {
+      font-size: 0.62rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--sky-pale); margin-bottom: 20px;
+    }
+    .pkg-card.featured .pkg-tag { color: var(--sky); }
+    .pkg-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; line-height: 1;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .pkg-card.featured .pkg-price { color: var(--charcoal); }
+    .pkg-per { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.6); margin-bottom: 28px; }
+    .pkg-card.featured .pkg-per { color: var(--muted); }
+    .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+    .pkg-features li {
+      font-size: 0.8rem; font-weight: 300; color: rgba(255,255,255,0.8);
+      padding-left: 20px; position: relative; line-height: 1.5;
+    }
+    .pkg-card.featured .pkg-features li { color: var(--muted); }
+    .pkg-features li::before {
+      content: '—';
+      position: absolute; left: 0; color: rgba(255,255,255,0.4); font-size: 0.7rem;
+    }
+    .pkg-card.featured .pkg-features li::before { color: var(--sky); }
+    .btn-pkg {
+      display: block; width: 100%; padding: 12px;
+      text-align: center; text-decoration: none;
+      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.5); color: var(--white);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .btn-pkg:hover { background: rgba(255,255,255,0.15); }
+    .pkg-card.featured .btn-pkg { background: var(--sky); color: var(--white); border-color: var(--sky); }
+    .pkg-card.featured .btn-pkg:hover { background: var(--sky-deep); }
+
+    /* ── GENIE ── */
+    .genie-section { max-width: 1200px; margin: 0 auto; }
+    .genie-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .genie-visual {
+      background: var(--sky-pale); border-radius: 4px; padding: 56px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .genie-visual::after {
+      content: '"';
+      position: absolute; top: -10px; right: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12rem; font-weight: 300; color: var(--sky); opacity: 0.15; line-height: 1;
+    }
+    .genie-img { width: 60%; margin-bottom: 28px; }
+    .genie-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-style: italic; font-weight: 300; color: var(--sky-deep);
+      line-height: 1.6;
+    }
+    .genie-steps { display: flex; flex-direction: column; gap: 28px; }
+    .genie-step { display: flex; gap: 24px; }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; color: var(--sky); opacity: 0.5;
+      line-height: 1; flex-shrink: 0; width: 36px;
+    }
+    .step-title { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .step-desc { font-size: 0.8rem; font-weight: 300; color: var(--muted); line-height: 1.8; }
+
+    /* ── PARTNERS ── */
+    .partners-section {
+      background: var(--white); text-align: center;
+    }
+    .partners-inner { max-width: 900px; margin: 0 auto; }
+    .partners-logos {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 48px;
+      margin-top: 48px;
+    }
+    .partner-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400; color: var(--stone);
+      letter-spacing: 0.1em; padding: 12px 24px;
+      border: 1px solid var(--stone); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .partner-badge:hover { color: var(--sky); border-color: var(--sky); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--charcoal); text-align: center; padding: 96px 56px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%; width: 80%; height: 200%;
+      background: radial-gradient(ellipse, rgba(43,170,235,0.12) 0%, transparent 70%);
+    }
+    .cta-eyebrow { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sky); margin-bottom: 16px; }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 300; color: var(--white);
+      margin-bottom: 20px; line-height: 1.2;
+    }
+    .cta-sub { font-size: 0.88rem; font-weight: 300; color: rgba(255,255,255,0.55); margin-bottom: 44px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-cta-primary {
+      display: inline-block; padding: 14px 44px;
+      background: var(--sky); color: var(--white);
+      font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: all 0.3s;
+    }
+    .btn-cta-primary:hover { background: var(--sky-deep); }
+    .btn-cta-ghost {
+      display: inline-block; padding: 14px 44px;
+      border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.7);
+      font-size: 0.75rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: all 0.3s;
+    }
+    .btn-cta-ghost:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1c1a18; padding: 56px 56px 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 32px;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--white); font-weight: 300; margin: 12px 0 16px;
+    }
+    .footer-brand-desc { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.35); line-height: 1.9; }
+    .footer-logo { height: 32px; }
+    .footer-col-title { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--sky); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 0.7rem; font-weight: 300; color: rgba(255,255,255,0.25); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 0.7rem; font-weight: 300; color: rgba(255,255,255,0.25); text-decoration: none; }
+    .footer-legal a:hover { color: var(--sky); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .concept, .genie-inner { grid-template-columns: 1fr; gap: 40px; }
+      .concept-visual { aspect-ratio: 16/9; }
+      .locations-grid, .exp-grid, .packages-grid { grid-template-columns: 1fr; }
+      .exp-header, .packages-header, .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .intro-strip { padding: 20px 24px; gap: 32px; }
+      .intro-div { display: none; }
+      footer { padding: 48px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">
+      <img src="Sojourn_Blue_on_White.png" alt="Sojourn" id="nav-logo-img" />
+      <span class="nav-logo-text">Sojourn Retreats</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#concept">The Concept</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#packages">Packages</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-mountains"></div>
+    <div class="hero-mountains-2"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">British Columbia · Canada · Est. 2025</p>
+      <h1 class="hero-title">Wilderness, <em>Refined.</em></h1>
+      <p class="hero-sub">Luxury glamping experiences across BC's most breathtaking landscapes — with your own personal Genie.</p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn-primary">View Packages</a>
+        <a href="#concept" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="intro-strip">
+    <div class="intro-stat">
+      <div class="intro-stat-num">9</div>
+      <div class="intro-stat-label">Luxury RVs</div>
+    </div>
+    <div class="intro-div"></div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">3</div>
+      <div class="intro-stat-label">BC Bases</div>
+    </div>
+    <div class="intro-div"></div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">1:1</div>
+      <div class="intro-stat-label">Personal Genie</div>
+    </div>
+    <div class="intro-div"></div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">$0</div>
+      <div class="intro-stat-label">Compromises</div>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="concept">
+      <div class="concept-visual reveal">
+        <img src="Sojourn_White_on_Blue.png" alt="Sojourn" />
+      </div>
+      <div>
+        <p class="section-eyebrow reveal">The Concept</p>
+        <h2 class="section-title reveal reveal-delay-1">Where <em>luxury</em> meets the wild</h2>
+        <p class="section-body reveal reveal-delay-2">Sojourn bridges the gap between high-end hospitality and immersive wilderness. We've transformed Class A RVs into private sanctuaries — king beds, marble finishes, smart tech — positioned in BC's most spectacular natural settings.</p>
+        <div class="concept-features reveal reveal-delay-3">
+          <div class="feat">
+            <div class="feat-icon">🏔</div>
+            <div>
+              <div class="feat-title">Curated Locations</div>
+              <div class="feat-desc">Three hand-selected bases: the Vancouver/Whistler corridor, Okanagan wine country, and the Rocky Mountain gateway.</div>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">✦</div>
+            <div>
+              <div class="feat-title">Bespoke by Design</div>
+              <div class="feat-desc">Every interior is custom-renovated — no two stays alike. King beds, smart home systems, and marble-finished bathrooms.</div>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🚀</div>
+            <div>
+              <div class="feat-title">Mobile & Scalable</div>
+              <div class="feat-desc">Our fleet-and-lease model is asset-light by design, allowing us to expand to new markets without fixed infrastructure.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="locations-section" id="locations" style="padding-left: 0; padding-right: 0;">
+    <div class="locations-header" style="padding: 0 56px;">
+      <p class="section-eyebrow reveal">Where We Are</p>
+      <h2 class="section-title reveal reveal-delay-1">Three Extraordinary <em>Bases</em></h2>
+      <p class="section-body reveal reveal-delay-2">Each location chosen for its access to BC's defining experiences — ski slopes, wine trails, and mountain railways.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="loc-card reveal">
+        <div class="loc-bg"></div>
+        <div class="loc-icon"><img src="Sojourn_White_on_Blue.png" alt="" /></div>
+        <div class="loc-overlay"></div>
+        <div class="loc-rvs">3</div>
+        <div class="loc-content">
+          <div class="loc-tag">FIFA World Cup Hub</div>
+          <div class="loc-name">Vancouver<br>& Whistler</div>
+          <div class="loc-sub">Peak Season: May – September · 80% Occupancy Target</div>
+        </div>
+      </div>
+      <div class="loc-card reveal reveal-delay-1">
+        <div class="loc-bg"></div>
+        <div class="loc-icon"><img src="Sojourn_White_on_Blue.png" alt="" /></div>
+        <div class="loc-overlay"></div>
+        <div class="loc-rvs">3</div>
+        <div class="loc-content">
+          <div class="loc-tag">Wine Country</div>
+          <div class="loc-name">Kelowna<br>& Okanagan</div>
+          <div class="loc-sub">Peak Season: June – October · 75% Occupancy Target</div>
+        </div>
+      </div>
+      <div class="loc-card reveal reveal-delay-2">
+        <div class="loc-bg"></div>
+        <div class="loc-icon"><img src="Sojourn_White_on_Blue.png" alt="" /></div>
+        <div class="loc-overlay"></div>
+        <div class="loc-rvs">3</div>
+        <div class="loc-content">
+          <div class="loc-tag">Rocky Mountaineer Partner</div>
+          <div class="loc-name">Banff<br>& Jasper</div>
+          <div class="loc-sub">Peak Season: May – September · 75% Occupancy Target</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="experience">
+      <div class="exp-header">
+        <div>
+          <p class="section-eyebrow reveal">The Experience</p>
+          <h2 class="section-title reveal reveal-delay-1">Every detail,<br><em>attended to</em></h2>
+        </div>
+        <p class="section-body reveal reveal-delay-2">From your airport pickup in a luxury SUV to the custom itinerary awaiting inside your RV, Sojourn is a complete hospitality ecosystem.</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card reveal">
+          <div class="exp-icon">🛻</div>
+          <div class="exp-title">Luxury Airport Transfer</div>
+          <div class="exp-desc">Arrive to a private SUV with your Genie waiting. First impressions set the tone for everything that follows.</div>
+        </div>
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-icon">🍷</div>
+          <div class="exp-title">Curated Excursions</div>
+          <div class="exp-desc">Private winery access, helicopter tours, fly fishing, and fine dining — all arranged by your personal Genie.</div>
+        </div>
+        <div class="exp-card reveal reveal-delay-2">
+          <div class="exp-icon">🛏</div>
+          <div class="exp-title">King Suite in Nature</div>
+          <div class="exp-desc">Marble finishes, premium linens, smart systems, and curated breakfast baskets. The wilderness, without compromise.</div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-icon">📋</div>
+          <div class="exp-title">Bespoke Itinerary</div>
+          <div class="exp-desc">Delivered 7 days before arrival, built around your preferences, dietary needs, and bucket-list moments.</div>
+        </div>
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-icon">🚂</div>
+          <div class="exp-title">Rocky Mountaineer Access</div>
+          <div class="exp-desc">Exclusive packages with the legendary glass-dome train journey through the Canadian Rockies.</div>
+        </div>
+        <div class="exp-card reveal reveal-delay-2">
+          <div class="exp-icon">🌲</div>
+          <div class="exp-title">24/7 Genie Support</div>
+          <div class="exp-desc">Your dedicated Genie is always on call — whether it's a restaurant reservation at midnight or a last-minute heli-ski.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="packages-section" id="packages">
+    <div class="packages-header">
+      <div>
+        <p class="section-eyebrow reveal">Pricing</p>
+        <h2 class="section-title reveal reveal-delay-1">Choose your <em>retreat</em></h2>
+      </div>
+      <p class="section-body reveal reveal-delay-2" style="color: rgba(255,255,255,0.65);">All packages include your dedicated Genie, luxury RV accommodation, and curated local access. Ask about corporate and group rates.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card reveal">
+        <div class="pkg-tag">Standard Retreat</div>
+        <div class="pkg-price">$1,200</div>
+        <div class="pkg-per">per night</div>
+        <ul class="pkg-features">
+          <li>Dedicated personal Genie</li>
+          <li>Luxury RV suite</li>
+          <li>Welcome provisions basket</li>
+          <li>Custom arrival itinerary</li>
+          <li>Airport transfer included</li>
+        </ul>
+        <a href="#contact" class="btn-pkg">Reserve Now</a>
+      </div>
+      <div class="pkg-card featured reveal reveal-delay-1">
+        <div class="pkg-tag">Premium Retreat</div>
+        <div class="pkg-price" style="color: var(--sky);">$2,000</div>
+        <div class="pkg-per">per night</div>
+        <ul class="pkg-features">
+          <li>Everything in Standard</li>
+          <li>Daily excursion coordination</li>
+          <li>Private chef breakfast</li>
+          <li>Wine & beverage curation</li>
+          <li>Rocky Mountaineer add-on available</li>
+        </ul>
+        <a href="#contact" class="btn-pkg">Reserve Now</a>
+      </div>
+      <div class="pkg-card reveal reveal-delay-2">
+        <div class="pkg-tag">Corporate & Group</div>
+        <div class="pkg-price">$6,000</div>
+        <div class="pkg-per">per night · full base</div>
+        <ul class="pkg-features">
+          <li>Exclusive use of full base (3 RVs)</li>
+          <li>Dedicated base manager</li>
+          <li>Team excursion planning</li>
+          <li>Catered events & dinners</li>
+          <li>Bespoke programme design</li>
+        </ul>
+        <a href="#contact" class="btn-pkg">Enquire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENIE -->
+  <section>
+    <div class="genie-section">
+      <div class="genie-inner">
+        <div class="genie-visual reveal">
+          <img class="genie-img" src="Sojourn_Blue_on_White.png" alt="Sojourn" />
+          <p class="genie-quote">"Your every preference, anticipated. Your every wish, arranged."</p>
+        </div>
+        <div>
+          <p class="section-eyebrow reveal">The Genie Programme</p>
+          <h2 class="section-title reveal reveal-delay-1">A personal guide<br>through <em>British Columbia</em></h2>
+          <p class="section-body reveal reveal-delay-2" style="margin-bottom: 40px;">Your Genie is more than a concierge — they're a local expert, logistics coordinator, and host rolled into one. Assigned from booking to departure.</p>
+          <div class="genie-steps">
+            <div class="genie-step reveal">
+              <div class="step-num">01</div>
+              <div>
+                <div class="step-title">Pre-Arrival Profiling</div>
+                <div class="step-desc">Your Genie reaches out to collect preferences, restrictions, and interests — building your perfect itinerary before you land.</div>
+              </div>
+            </div>
+            <div class="genie-step reveal reveal-delay-1">
+              <div class="step-num">02</div>
+              <div>
+                <div class="step-title">Seamless Arrival</div>
+                <div class="step-desc">Private SUV from YVR, personal welcome at your RV, full walkthrough and itinerary briefing over a welcome drink.</div>
+              </div>
+            </div>
+            <div class="genie-step reveal reveal-delay-2">
+              <div class="step-num">03</div>
+              <div>
+                <div class="step-title">Daily Curation</div>
+                <div class="step-desc">Every morning, your Genie confirms the day's plan, books reservations, arranges transportation, and handles every detail.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-section">
+    <div class="partners-inner">
+      <p class="section-eyebrow reveal">Our Partners</p>
+      <h2 class="section-title reveal reveal-delay-1" style="max-width: none;">Trusted by the world's<br><em>leading luxury travel networks</em></h2>
+      <div class="partners-logos">
+        <div class="partner-badge reveal">Rocky Mountaineer</div>
+        <div class="partner-badge reveal reveal-delay-1">Virtuoso</div>
+        <div class="partner-badge reveal reveal-delay-2">SA Expeditions</div>
+        <div class="partner-badge reveal reveal-delay-3">Omega Travel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <p class="cta-eyebrow reveal">Book Your Retreat</p>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to experience<br><em>British Columbia</em> differently?</h2>
+    <p class="cta-sub reveal reveal-delay-2">Contact our team to check availability, build your custom itinerary, or enquire about corporate packages.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="mailto:hello@sojournretreats.ca" class="btn-cta-primary">Send an Enquiry</a>
+      <a href="tel:+16041234567" class="btn-cta-ghost">Call Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <img class="footer-logo" src="Sojourn_White_on_Blue.png" alt="Sojourn" />
+        <div class="footer-brand-name">Sojourn Retreats</div>
+        <p class="footer-brand-desc">Elevated glamping experiences across British Columbia. Where luxury meets the wilderness.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Experience</div>
+        <ul class="footer-links">
+          <li><a href="#concept">The Concept</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#experience">What's Included</a></li>
+          <li><a href="#packages">Packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">The Genie Programme</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@sojournretreats.ca">hello@sojournretreats.ca</a></li>
+          <li><a href="#">+1 (604) 000-0000</a></li>
+          <li><a href="#">Vancouver, BC</a></li>
+          <li><a href="#contact">Enquire Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Sojourn Retreats Ltd. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    const navLogoImg = document.getElementById('nav-logo-img');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.classList.add('scrolled');
+        navLogoImg.src = 'Sojourn_Blue_on_White.png';
+      } else {
+        nav.classList.remove('scrolled');
+        navLogoImg.src = 'Sojourn_Blue_on_White.png';
+      }
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
